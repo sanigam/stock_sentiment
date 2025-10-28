@@ -1,0 +1,66 @@
+# Application Configuration
+app:
+  name: "Stock Sentiment Analysis"
+  version: "1.0.0"
+  debug: false
+
+# Data Sources Configuration
+data_sources:
+  reddit:
+    enabled: true
+    subreddits: ["stocks", "investing", "SecurityAnalysis", "ValueInvesting", "StockMarket"]
+    post_limit: 100
+    time_filter: "day"  # hour, day, week, month
+    
+  yahoo_finance:
+    enabled: true
+    news_limit: 20
+    
+  finnhub:
+    enabled: true
+    news_limit: 50
+    rate_limit: 60  # calls per minute
+
+# Sentiment Analysis Configuration
+sentiment:
+  model: "ProsusAI/finbert"  # FinBERT model for financial sentiment
+  batch_size: 16
+  max_length: 512
+  confidence_threshold: 0.7
+
+# Recommendation Engine Configuration
+recommendations:
+  thresholds:
+    strong_buy: 0.6
+    buy: 0.3
+    hold_upper: 0.3
+    hold_lower: -0.3
+    sell: -0.3
+    strong_sell: -0.6
+  
+  volume_weights:
+    high: 0.4
+    medium: 0.3
+    low: 0.2
+    
+  time_decay:
+    enabled: true
+    hours: 24
+
+# Caching Configuration
+cache:
+  enabled: true
+  ttl: 3600  # 1 hour in seconds
+  type: "memory"  # memory, redis, file
+
+# UI Configuration
+ui:
+  theme: "light"
+  refresh_interval: 300  # seconds
+  max_stocks: 10
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
